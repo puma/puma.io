@@ -23,13 +23,13 @@ import release from '../generated/release.json';
       <h1>A fast, parallel HTTP/1.1 server for Ruby and Rack.</h1>
 
       <p class="puma-hero-lead">
-        The default web server for Ruby on Rails—pairing a Ragel HTTP parser,
-        an I/O reactor for slow clients, multi-threading, and copy-on-write
-        cluster workers.
+        The do-it-all web server for Ruby: run it with or without a proxy,
+        single or multi-threaded, with 1 process or many. We're the default
+        for Ruby on Rails, the one-person framework.
       </p>
 
       <div class="puma-hero-actions">
-        <a class="puma-btn puma-btn-primary" href="/docs/configuration/">
+        <a class="puma-btn puma-btn-primary" href="/docs/configuration/#_top">
           Read the docs
         </a>
         <a class="puma-btn puma-btn-secondary" href="/docs/reference/">
@@ -74,21 +74,21 @@ import release from '../generated/release.json';
     <div class="puma-plate-grid">
       <div class="puma-plate-card">
         <div class="puma-plate-banner banner-m">
-          <span>Multi-threaded &amp; reactor-buffered</span>
+          <span>Look ma, no proxy!</span>
         </div>
         <div class="puma-plate-body">
           <p>
-            Each request runs in a worker thread while a dedicated I/O reactor
-            buffers slow clients off the thread pool—letting CRuby overlap
-            blocking I/O and JRuby or TruffleRuby run in true parallel.
+            Each request gets buffered by Puma's reactor, which means slow
+            clients can't monopolize your resources, and you don't have to use
+            a proxy like Nginx. Just stand up Puma and you're good to go!
           </p>
-          <a class="puma-plate-link" href="/docs/architecture/">How requests flow</a>
+          <a class="puma-plate-link" href="/docs/architecture/">How does it work?</a>
         </div>
       </div>
 
       <div class="puma-plate-card">
         <div class="puma-plate-banner banner-c">
-          <span>Pre-forking cluster mode</span>
+          <span>Ruby's most common and trusted deployment mode</span>
         </div>
         <div class="puma-plate-body">
           <p>
@@ -102,13 +102,13 @@ import release from '../generated/release.json';
 
       <div class="puma-plate-card">
         <div class="puma-plate-banner banner-y">
-          <span>Zero-downtime restarts &amp; TLS</span>
+          <span>Zero-downtime restarts</span>
         </div>
         <div class="puma-plate-body">
           <p>
             Deploy new releases without dropping connections using phased or hot
-            restarts, built-in OpenSSL support, systemd socket activation, and
-            graceful Kubernetes shutdown guidance.
+            restarts. We also work with systemd socket activation, and more modern
+            deployment strategies with Kubernetes.
           </p>
           <a class="puma-plate-link" href="/docs/restart/">Restart strategies</a>
         </div>
@@ -116,13 +116,13 @@ import release from '../generated/release.json';
 
       <div class="puma-plate-card">
         <div class="puma-plate-banner banner-g">
-          <span>Battle-tested HTTP/1.1 parser</span>
+          <span>Battle-tested, production proved</span>
         </div>
         <div class="puma-plate-body">
           <p>
-            Inherited from Mongrel and refined over 15+ years in production,
-            Puma's Ragel-generated C and Java HTTP parser is small, fast, and
-            portable across CRuby, JRuby, and TruffleRuby.
+            Puma is old as hell and very popular! That means that we've fixed a <i>ton</i> of bugs
+            and a <i>ton</i> of awesome companies and people have helped us to make
+            it the most secure and hardened Rack application server around.
           </p>
           <a class="puma-plate-link" href="/docs/deployment/">Production deployment guide</a>
         </div>
@@ -132,11 +132,11 @@ import release from '../generated/release.json';
 
   <section class="puma-arch-band">
     <div class="puma-arch-copy">
-      <h2>Inspect the internals</h2>
+      <h2>One server, everywhere</h2>
       <p>
-        Trace how sockets, kernel backlogs, the reactor thread, and the thread
-        pool cooperate under load—with vector Mermaid diagrams rendered at build
-        time directly from Puma's documentation source.
+        Puma scales from a single-worker, single thread in your test environment
+        all the way to dozens of processes with dozens of threads each in your  
+        production environment, on macOS, Linux, and Windows!
       </p>
       <div class="puma-hero-actions">
         <a class="puma-btn puma-btn-cyan" href="/docs/architecture/">
