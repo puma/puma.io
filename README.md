@@ -1,18 +1,45 @@
 # puma.io
 
-Website for the [Puma](http://puma.io) web server for Ruby. Powered by
-[Jekyll](https://github.com/mojombo/jekyll) and [GitHub
-Pages](http://pages.github.com).
+Documentation and website for the [Puma](https://puma.io) Ruby/Rack web server.
+Built with [Astro Starlight](https://starlight.astro.build/), [Pele](https://github.com/obsidianmd/pele) (build-time Mermaid → SVG), and [YARD](https://yardoc.org/), deployed via GitHub Actions to GitHub Pages.
 
-## Development
+## How It Works
 
-To view changes to the website locally, install the github-pages gem, which
-will install the correct dependencies that GitHub Pages uses, and run it in
-server mode:
+`puma/puma` is the single source of truth for all guides (`docs/**/*.md`), configuration directives (`lib/puma/dsl.rb`), and Ruby API comments.
 
-    $ gem install github-pages
-    $ jekyll serve
+At build time (`npm run build`), `scripts/sync-docs.mjs`:
+1. Copies `docs/**/*.md` and `docs/images/` from a tagged `puma/puma` checkout into Starlight.
+2. Parses `lib/puma/dsl.rb` with `scripts/generate-dsl-docs.rb` to generate the native Starlight Configuration Reference (`/docs/reference/`).
+3. Generates `/llms.txt` and `/llms-full.txt` for AI coding tools.
+4. Generates standard YARD API docs into `/puma/` plus redirects for legacy `puma/file.*.html` URLs.
+5. Renders all ```` ```mermaid ```` diagrams to inline CSS-themeable SVG at build time via `scripts/remark-pele-mermaid.mjs`.
+
+Frozen historical archives (`public/puma4/` through `public/puma7/`) are served statically without rebuilding.
+
+## Local Development
+
+Requires Node.js 22+ and Ruby with Bundler, plus a local `puma/puma` checkout (defaults to `../puma`; override with `PUMA_SOURCE_DIR`).
+
+```bash
+npm ci
+bundle install
+npm run build
+npm run preview
+```
+
+For fast local iteration on styles or Astro components after the initial sync:
+
+```bash
+npm run dev
+```
+
+## Deployment
+
+`.github/workflows/deploy.yml` deploys to GitHub Pages automatically on:
+- `repository_dispatch` (`puma-released`) triggered by `puma/puma`'s `release.yml` when a new non-prerelease version is published.
+- Pushes to `gh-pages`.
+- Manual `workflow_dispatch` (with an optional `tag` input).
 
 ## License
 
-Puma is copyright 2020 Evan Phoenix and contributors. It is licensed under the BSD license.
+Puma is copyright Evan Phoenix and contributors, licensed under the BSD-3-Clause license.

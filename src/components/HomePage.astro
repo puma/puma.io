@@ -1,0 +1,214 @@
+---
+import release from '../generated/release.json';
+---
+
+<div class="puma-home not-content">
+  <section class="puma-hero-poster">
+    <div class="puma-hero-left">
+      <div class="puma-hero-mark">
+        <img
+          src="/images/logos/downloads/standard-logo.svg"
+          alt="Puma"
+          class="puma-hero-logo"
+        />
+        <a
+          class="puma-version-pill"
+          href={`https://github.com/puma/puma/releases/tag/${release.tag}`}
+        >
+          <span class="puma-version-dot" aria-hidden="true"></span>
+          <span>{release.tag}</span>
+        </a>
+      </div>
+
+      <h1>A fast, parallel HTTP/1.1 server for Ruby and Rack.</h1>
+
+      <p class="puma-hero-lead">
+        The default web server for Ruby on Rails—pairing a Ragel HTTP parser,
+        an I/O reactor for slow clients, multi-threading, and copy-on-write
+        cluster workers.
+      </p>
+
+      <div class="puma-hero-actions">
+        <a class="puma-btn puma-btn-primary" href="/docs/configuration/">
+          Read the docs
+        </a>
+        <a class="puma-btn puma-btn-secondary" href="/docs/reference/">
+          Configuration reference
+        </a>
+      </div>
+    </div>
+
+    <div class="puma-hero-right">
+      <div class="puma-console" aria-label="Puma quickstart configuration and command">
+        <div class="puma-console-head">
+          <span class="puma-console-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>config/puma.rb</span>
+        </div>
+        <div class="puma-console-body">
+          <pre><code><span class="tk-comment"># Worker processes and threads per worker</span>
+<span class="tk-key">workers</span> ENV.fetch(<span class="tk-str">"WEB_CONCURRENCY"</span>, 2)
+<span class="tk-key">threads_count</span> = ENV.fetch(<span class="tk-str">"RAILS_MAX_THREADS"</span>, 3)
+<span class="tk-key">threads</span> threads_count, threads_count
+<span class="tk-key">port</span> ENV.fetch(<span class="tk-str">"PORT"</span>, 3000)</code></pre>
+          <hr class="puma-console-divider" />
+          <pre><code><span class="tk-cmd">$</span> bundle exec puma -C config/puma.rb
+<span class="tk-out">Puma starting in cluster mode...
+* Puma version: {release.version}
+* Listening on http://0.0.0.0:3000</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="puma-section-head">
+      <h2>Built for real production traffic</h2>
+      <p>
+        From single-process local development to multi-worker production fleets,
+        Puma keeps memory lean and latency predictable.
+      </p>
+    </div>
+
+    <div class="puma-plate-grid">
+      <div class="puma-plate-card">
+        <div class="puma-plate-banner banner-m">
+          <span>Multi-threaded &amp; reactor-buffered</span>
+        </div>
+        <div class="puma-plate-body">
+          <p>
+            Each request runs in a worker thread while a dedicated I/O reactor
+            buffers slow clients off the thread pool—letting CRuby overlap
+            blocking I/O and JRuby or TruffleRuby run in true parallel.
+          </p>
+          <a class="puma-plate-link" href="/docs/architecture/">How requests flow</a>
+        </div>
+      </div>
+
+      <div class="puma-plate-card">
+        <div class="puma-plate-banner banner-c">
+          <span>Pre-forking cluster mode</span>
+        </div>
+        <div class="puma-plate-body">
+          <p>
+            Boot your application once in the master process and fork workers to
+            share copy-on-write memory across CPU cores, with optional reforking
+            to reclaim memory over time.
+          </p>
+          <a class="puma-plate-link" href="/docs/cluster-mode/">Configure cluster mode</a>
+        </div>
+      </div>
+
+      <div class="puma-plate-card">
+        <div class="puma-plate-banner banner-y">
+          <span>Zero-downtime restarts &amp; TLS</span>
+        </div>
+        <div class="puma-plate-body">
+          <p>
+            Deploy new releases without dropping connections using phased or hot
+            restarts, built-in OpenSSL support, systemd socket activation, and
+            graceful Kubernetes shutdown guidance.
+          </p>
+          <a class="puma-plate-link" href="/docs/restart/">Restart strategies</a>
+        </div>
+      </div>
+
+      <div class="puma-plate-card">
+        <div class="puma-plate-banner banner-g">
+          <span>Battle-tested HTTP/1.1 parser</span>
+        </div>
+        <div class="puma-plate-body">
+          <p>
+            Inherited from Mongrel and refined over 15+ years in production,
+            Puma's Ragel-generated C and Java HTTP parser is small, fast, and
+            portable across CRuby, JRuby, and TruffleRuby.
+          </p>
+          <a class="puma-plate-link" href="/docs/deployment/">Production deployment guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="puma-arch-band">
+    <div class="puma-arch-copy">
+      <h2>Inspect the internals</h2>
+      <p>
+        Trace how sockets, kernel backlogs, the reactor thread, and the thread
+        pool cooperate under load—with vector Mermaid diagrams rendered at build
+        time directly from Puma's documentation source.
+      </p>
+      <div class="puma-hero-actions">
+        <a class="puma-btn puma-btn-cyan" href="/docs/architecture/">
+          Explore architecture diagrams
+        </a>
+        <a class="puma-btn puma-btn-secondary" href="/docs/control-server/">
+          Control server &amp; stats
+        </a>
+      </div>
+    </div>
+
+    <div class="puma-arch-art">
+      <img
+        src="/images/logos/downloads/running-puma.svg"
+        alt="Running Puma silhouette in CMYK overprint"
+      />
+    </div>
+  </section>
+
+  <section class="puma-index-grid">
+    <div class="puma-index-card">
+      <h3>Guides</h3>
+      <ul class="puma-index-list">
+        <li><a href="/docs/configuration/">Configuration</a></li>
+        <li><a href="/docs/cluster-mode/">Cluster mode</a></li>
+        <li><a href="/docs/binding/">Binding TCP, UNIX &amp; SSL</a></li>
+        <li><a href="/docs/deployment/">Production deployment</a></li>
+        <li><a href="/docs/signals/">Signals &amp; control</a></li>
+        <li><a href="/docs/upgrading/8-0/">Upgrading to Puma 8.0</a></li>
+      </ul>
+    </div>
+
+    <div class="puma-index-card">
+      <h3>Reference &amp; API</h3>
+      <ul class="puma-index-list">
+        <li>
+          <a href="/config-generator/">config/puma.rb generator</a>
+          <span class="puma-index-meta">tool</span>
+        </li>
+        <li>
+          <a href="/docs/reference/">Configuration reference</a>
+          <span class="puma-index-meta">{release.tag}</span>
+        </li>
+        <li><a href="/docs/reference/hooks/">Lifecycle hooks</a></li>
+        <li>
+          <a href="/puma/">Ruby API docs (YARD)</a>
+          <span class="puma-index-meta">internals</span>
+        </li>
+        <li>
+          <a href="/llms.txt">llms.txt</a>
+          <span class="puma-index-meta">AI docs</span>
+        </li>
+        <li>
+          <a href="/puma7/">Puma 7.x</a> · <a href="/puma6/">6.x</a> · <a href="/puma5/">5.x</a>
+          <span class="puma-index-meta">archive</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="puma-index-card">
+      <h3>Project &amp; Community</h3>
+      <ul class="puma-index-list">
+        <li><a href="https://github.com/puma/puma">Source code on GitHub</a></li>
+        <li><a href="https://rubygems.org/gems/puma">RubyGems package</a></li>
+        <li><a href="/docs/puma-support/">Support &amp; versioning policy</a></li>
+        <li><a href="/logos-and-assets/">Logos &amp; brand assets</a></li>
+        <li>
+          <a href="https://commitgoods.com/collections/puma?utm_source=puma_io&utm_medium=referral">
+            Official Puma merch
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

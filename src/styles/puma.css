@@ -1,0 +1,1175 @@
+/*
+ * Puma CMYK Neubrutalism (Gumroad-inspired)
+ *
+ * Palette derived directly from docs/images/standard-logo.svg & running-puma.svg:
+ *   P — Process Magenta : #e0067f
+ *   U — Process Cyan    : #43a6d6
+ *   M — Process Yellow  : #f4f014
+ *   A — Key Charcoal    : #312f34
+ *   P∩U Overprint Indigo: #21255a
+ *   U∩M Overprint Green : #2da140
+ *
+ * Font stacks from https://modernfontstacks.com/ (0 KB webfont overhead):
+ *   Display : Geometric Humanist
+ *   Body    : Neo-Grotesque
+ *   Code    : Monospace Code
+ */
+
+/* Prevent MPA blank-body / partial-render flashes between pages:
+ * paired with <link rel="expect" blocking="render" href="#__puma_ready">,
+ * the browser holds the old page until the new page is completely parsed
+ * and swaps atomically in a single frame. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.01ms;
+}
+
+:root {
+  --puma-magenta: #e0067f;
+  --puma-magenta-deep: #b80066;
+  --puma-magenta-pop: #ff8cd0;
+  --puma-cyan: #43a6d6;
+  --puma-cyan-deep: #0b6fa4;
+  --puma-yellow: #f4f014;
+  --puma-key: #312f34;
+  --puma-indigo: #21255a;
+  --puma-green: #2da140;
+
+  /* Modern Font Stacks (https://modernfontstacks.com/) */
+  --puma-font-display: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+  --sl-font: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+  --sl-font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+
+  /* Dark theme (Starlight default) — Neubrutalist dark print */
+  --nb-ink: #f4f4f0;
+  --nb-shadow: #000000;
+  --nb-accent-shadow: #e0067f;
+  --nb-card-bg: #1c1c24;
+  --nb-border: 2px solid var(--nb-ink);
+
+  --sl-color-accent-low: #3a0f2b;
+  --sl-color-accent: #ff5ab4;
+  --sl-color-accent-high: #ffb3de;
+
+  --sl-color-white: #f7f7f4;
+  --sl-color-gray-1: #ecece8;
+  --sl-color-gray-2: #c6c6ce;
+  --sl-color-gray-3: #9696a4;
+  --sl-color-gray-4: #565666;
+  --sl-color-gray-5: #2c2c38;
+  --sl-color-gray-6: #1c1c24;
+  --sl-color-black: #111116;
+
+  --sl-color-bg: #111116;
+  --sl-color-bg-nav: #16161d;
+  --sl-color-bg-sidebar: #16161d;
+  --sl-color-bg-inline-code: #242430;
+  --sl-color-hairline-light: #363646;
+  --sl-color-hairline: #444456;
+
+  --sl-color-blue-low: #102a3b;
+  --sl-color-blue: #43a6d6;
+  --sl-color-blue-high: #a9e2fc;
+  --sl-color-green-low: #102c18;
+  --sl-color-green: #2da140;
+  --sl-color-green-high: #9ae8a6;
+
+  /* Pele Mermaid diagram theme variables (Dark) */
+  --pele-bg: #1c1c24;
+  --pele-fg: #f7f7f4;
+  --pele-muted: #b8b8c4;
+  --pele-line: #f4f014;
+  --pele-surface: #262634;
+  --pele-surface-alt: #303042;
+  --pele-border: #f4f4f0;
+  --pele-accent: #e0067f;
+  --pele-radius: 3px;
+  --pele-font: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+  --pele-font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+:root[data-theme='light'] {
+  --nb-ink: #000000;
+  --nb-shadow: #000000;
+  --nb-accent-shadow: #000000;
+  --nb-card-bg: #ffffff;
+  --nb-border: 2px solid #000000;
+
+  --sl-color-accent-low: #ffe3f3;
+  --sl-color-accent: #c8006f;
+  --sl-color-accent-high: #6e003d;
+
+  --sl-color-white: #000000;
+  --sl-color-gray-1: #161519;
+  --sl-color-gray-2: #2c2a30;
+  --sl-color-gray-3: #4e4c56;
+  --sl-color-gray-4: #84828e;
+  --sl-color-gray-5: #c9c8cf;
+  --sl-color-gray-6: #eeeeea;
+  --sl-color-gray-7: #f6f6f2;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: #f6f6f2;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-inline-code: #eeeeea;
+  --sl-color-hairline-light: #d4d4cc;
+  --sl-color-hairline: #000000;
+
+  --sl-color-blue-low: #dff3fc;
+  --sl-color-blue: #0b6fa4;
+  --sl-color-blue-high: #0a3c57;
+  --sl-color-green-low: #e2f7e6;
+  --sl-color-green: #1d7a2d;
+  --sl-color-green-high: #114519;
+
+  /* Pele Mermaid diagram theme variables (Light) */
+  --pele-bg: #ffffff;
+  --pele-fg: #000000;
+  --pele-muted: #312f34;
+  --pele-line: #000000;
+  --pele-surface: #f6f6f2;
+  --pele-surface-alt: #dff3fc;
+  --pele-border: #000000;
+  --pele-accent: #e0067f;
+  --pele-radius: 3px;
+  --pele-font: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+  --pele-font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+/* ==========================================================================
+   Global Starlight Chrome — Gumroad-inspired Neubrutalist Framing
+   ========================================================================== */
+
+header.header {
+  position: relative;
+  border-bottom: var(--nb-border);
+}
+
+/* 4-plate CMYK print bar along the very top edge */
+header.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--puma-magenta) 0% 25%,
+    var(--puma-cyan) 25% 50%,
+    var(--puma-yellow) 50% 75%,
+    var(--puma-key) 75% 100%
+  );
+  pointer-events: none;
+}
+
+.site-title img {
+  height: 1.85rem;
+  width: auto;
+}
+
+/* Keep the Search bar locked to the exact same position on both home and docs pages */
+@media (min-width: 50rem) {
+  header.header > div.header {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+/* Tactile Neubrutalist Search Bar */
+site-search button[data-open-modal] {
+  border: var(--nb-border) !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 var(--nb-shadow);
+  background: var(--nb-card-bg) !important;
+  color: var(--sl-color-white) !important;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+site-search button[data-open-modal]:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
+}
+
+/* Crisp 2px sidebar divider */
+.sidebar-pane {
+  border-inline-end: var(--nb-border) !important;
+}
+
+/* Active sidebar item: vivid tactile CMYK block */
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover {
+  font-weight: 700;
+  background: var(--puma-magenta);
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+:root:not([data-theme='light']) nav.sidebar a[aria-current='page'],
+:root:not([data-theme='light']) nav.sidebar a[aria-current='page']:hover {
+  background: var(--puma-magenta);
+  color: #ffffff;
+  border: 2px solid var(--nb-ink);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+/* Display headings */
+h1,
+h2,
+h3,
+h4,
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  font-family: var(--puma-font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Keep docs reading column comfortable (< 74ch) */
+.sl-markdown-content p,
+.sl-markdown-content li {
+  max-width: 72ch;
+}
+
+/* Docs main content readability surface on light paper */
+:root[data-theme='light'] .main-frame .content-panel {
+  border-top-color: #d4d4cc;
+}
+
+/* Pele build-time Mermaid diagrams framed like technical print plates */
+figure.puma-diagram {
+  margin: 1.75rem 0;
+  padding: 1.35rem 1.5rem;
+  background: var(--pele-bg);
+  border: var(--nb-border);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--nb-shadow);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+figure.puma-diagram svg.pele {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Prev / Next pagination cards with Neubrutalist lift */
+.pagination-links a {
+  border: var(--nb-border) !important;
+  border-radius: 6px !important;
+  background: var(--nb-card-bg);
+  box-shadow: 4px 4px 0 var(--nb-shadow) !important;
+  transition: transform 100ms ease, box-shadow 100ms ease !important;
+}
+
+.pagination-links a:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nb-shadow) !important;
+}
+
+/* Hide Starlight's default top H1 panel on our custom splash homepage */
+main:has(.puma-home) .content-panel:first-child {
+  display: none;
+}
+
+main:has(.puma-home) .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ==========================================================================
+   Custom Landing Page — Gumroad-inspired CMYK Neubrutalism
+   ========================================================================== */
+
+.puma-home {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Split-panel Hero Poster Box */
+.puma-hero-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: var(--nb-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--nb-shadow);
+  background: var(--nb-card-bg);
+}
+
+.puma-hero-left {
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: var(--nb-border);
+}
+
+.puma-hero-right {
+  padding: 2.25rem;
+  background: var(--puma-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root:not([data-theme='light']) .puma-hero-right {
+  background: var(--puma-indigo);
+}
+
+.puma-hero-mark {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.puma-hero-logo {
+  height: 3.1rem;
+  width: auto;
+  display: block;
+}
+
+.puma-version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-family: var(--sl-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #000000;
+  background: #dff3fc;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  text-decoration: none;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.puma-version-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.puma-version-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--puma-green);
+  border: 1.5px solid #000000;
+}
+
+.puma-hero-left h1 {
+  font-family: var(--puma-font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+  line-height: 1.07;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.1rem;
+  color: var(--sl-color-white);
+}
+
+.puma-hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-2);
+  max-width: 48ch;
+  margin: 0 0 1.85rem;
+}
+
+.puma-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Tactile Gumroad-style buttons */
+.puma-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 5px;
+  font-family: var(--puma-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: var(--nb-border);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+}
+
+.puma-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nb-shadow);
+}
+
+.puma-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--nb-shadow);
+}
+
+.puma-btn-primary {
+  background: var(--puma-magenta);
+  color: #ffffff;
+  border-color: #000000;
+}
+
+:root:not([data-theme='light']) .puma-btn-primary {
+  border-color: var(--nb-ink);
+}
+
+.puma-btn-primary:hover {
+  background: var(--puma-magenta-deep);
+  color: #ffffff;
+}
+
+.puma-btn-secondary {
+  background: var(--nb-card-bg);
+  color: var(--sl-color-white);
+}
+
+.puma-btn-secondary:hover {
+  background: var(--puma-cyan);
+  color: #000000;
+}
+
+.puma-btn-cyan {
+  background: var(--puma-cyan);
+  color: #000000;
+  border-color: #000000;
+}
+
+.puma-btn-cyan:hover {
+  background: #68bee6;
+  color: #000000;
+}
+
+/* Terminal / config console sitting on the Yellow/Indigo poster half */
+.puma-console {
+  width: 100%;
+  background: #16151c;
+  color: #f4f4f0;
+  border-radius: 6px;
+  border: 2px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  overflow: hidden;
+}
+
+:root:not([data-theme='light']) .puma-console {
+  border-color: var(--nb-ink);
+}
+
+.puma-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: #23222c;
+  border-bottom: 2px solid #000000;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #d0d0dc;
+}
+
+.puma-console-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.puma-console-dots span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  border: 1.5px solid #000000;
+}
+
+.puma-console-dots span:nth-child(1) { background: var(--puma-magenta); }
+.puma-console-dots span:nth-child(2) { background: var(--puma-cyan); }
+.puma-console-dots span:nth-child(3) { background: var(--puma-yellow); }
+
+.puma-console-body {
+  padding: 1.15rem 1.25rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.puma-console-body pre {
+  margin: 0;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.puma-console-body code {
+  background: transparent !important;
+  color: inherit;
+  font-size: inherit;
+}
+
+.puma-console-divider {
+  border: 0;
+  border-top: 2px dashed #3a3948;
+  margin: 1rem 0;
+}
+
+.tk-comment { color: #8c8ca0; }
+.tk-key     { color: #6ad0ff; }
+.tk-str     { color: #f4f014; }
+.tk-cmd     { color: #ff62ba; font-weight: 700; }
+.tk-out     { color: #7ce68f; }
+
+/* Section headers */
+.puma-section-head {
+  margin-bottom: 1.5rem;
+}
+
+.puma-section-head h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  margin: 0 0 0.45rem;
+  color: var(--sl-color-white);
+}
+
+.puma-section-head p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+/* 2x2 CMYK Plate Grid — Gumroad-style flat color headers + hard shadows */
+.puma-plate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.puma-plate-card {
+  border: var(--nb-border);
+  border-radius: 6px;
+  background: var(--nb-card-bg);
+  box-shadow: 5px 5px 0 var(--nb-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.puma-plate-banner {
+  padding: 0.75rem 1.25rem;
+  border-bottom: var(--nb-border);
+  font-family: var(--puma-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-m { background: var(--puma-magenta); color: #ffffff; }
+.banner-c { background: var(--puma-cyan); color: #000000; }
+.banner-y { background: var(--puma-indigo); color: #ffffff; }
+.banner-g { background: var(--puma-green); color: #ffffff; }
+
+.puma-plate-body {
+  padding: 1.25rem 1.25rem 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.puma-plate-body p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.puma-plate-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-family: var(--puma-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+  text-decoration: none;
+  border-bottom: 2px solid var(--puma-magenta);
+  padding-bottom: 2px;
+}
+
+.puma-plate-link:hover {
+  background: #dff3fc;
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+/* Split Architecture Poster Band with Running Puma on Cyan Plate */
+.puma-arch-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  border: var(--nb-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--nb-shadow);
+  background: var(--nb-card-bg);
+}
+
+.puma-arch-copy {
+  padding: 2.25rem;
+  border-right: var(--nb-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.puma-arch-copy h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  margin: 0 0 0.75rem;
+  color: var(--sl-color-white);
+}
+
+.puma-arch-copy p {
+  margin: 0 0 1.4rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.6;
+  max-width: 52ch;
+}
+
+.puma-arch-art {
+  background: #ffd6ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+:root:not([data-theme='light']) .puma-arch-art {
+  background: #2f152a;
+}
+
+.puma-arch-art img {
+  max-width: 21rem;
+  width: 100%;
+  height: auto;
+}
+
+/* 3-Column Directory Index */
+.puma-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.puma-index-card {
+  border: var(--nb-border);
+  border-radius: 6px;
+  background: var(--nb-card-bg);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
+  padding: 1.35rem 1.4rem;
+}
+
+.puma-index-card h3 {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid #000000;
+  border-radius: 4px;
+}
+
+.puma-index-card:nth-child(1) h3 { background: var(--puma-magenta); color: #ffffff; }
+.puma-index-card:nth-child(2) h3 { background: var(--puma-cyan); color: #000000; }
+.puma-index-card:nth-child(3) h3 { background: var(--puma-green); color: #ffffff; }
+
+.puma-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.puma-index-list a {
+  color: var(--sl-color-white);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.puma-index-list a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  color: var(--sl-color-accent);
+}
+
+.puma-index-meta {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.4rem;
+  border: 1.5px solid var(--sl-color-gray-4);
+  border-radius: 3px;
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  color: var(--sl-color-gray-2);
+}
+
+/* ==========================================================================
+   Configuration Reference (Auto-generated from lib/puma/dsl.rb)
+   ========================================================================== */
+
+.dsl-sig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  margin: 0.75rem 0 1rem;
+  background: var(--nb-card-bg);
+  border: var(--nb-border);
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 var(--nb-shadow);
+  font-family: var(--sl-font-mono);
+  font-size: 0.88rem;
+}
+
+.dsl-sig > code {
+  background: transparent !important;
+  padding: 0 !important;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.dsl-sig-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+}
+
+.dsl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  border: 1.5px solid #000000;
+  font-weight: 700;
+}
+
+.dsl-badge-version {
+  background: var(--puma-cyan);
+  color: #000000;
+}
+
+.dsl-badge-alias {
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  border-color: var(--sl-color-gray-4);
+}
+
+.dsl-badge-alias code {
+  background: transparent !important;
+  padding: 0 !important;
+  margin-left: 0.25rem;
+}
+
+.dsl-src-link {
+  color: var(--sl-color-gray-3) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+}
+
+.dsl-src-link:hover {
+  color: var(--sl-color-accent) !important;
+  text-decoration: underline !important;
+}
+
+.dsl-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.dsl-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem 1.2rem;
+  border: var(--nb-border);
+  border-radius: 6px;
+  background: var(--nb-card-bg);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.dsl-dir-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nb-shadow);
+}
+
+.dsl-dir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dsl-dir-head strong {
+  font-family: var(--puma-font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--sl-color-white);
+}
+
+.dsl-dir-count {
+  font-family: var(--sl-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  border: 1.5px solid #000000;
+  background: var(--puma-cyan);
+  color: #000000;
+}
+
+.dsl-dir-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+
+.dsl-dir-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.dsl-dir-sample code {
+  font-family: var(--sl-font-mono);
+  font-size: 0.74rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  background: var(--sl-color-bg-inline-code);
+  color: var(--sl-color-white);
+}
+
+/* ==========================================================================
+   Interactive Config Generator
+   ========================================================================== */
+
+.cg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.cg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.35rem 1.45rem;
+  border: var(--nb-border);
+  border-radius: 8px;
+  background: var(--nb-card-bg);
+  box-shadow: 5px 5px 0 var(--nb-shadow);
+}
+
+.cg-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.cg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cg-label {
+  font-family: var(--puma-font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--sl-color-white);
+}
+
+.cg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cg-pill {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.4rem 0.72rem;
+  border-radius: 4px;
+  border: 2px solid var(--nb-ink);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--nb-shadow);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+}
+
+.cg-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--nb-shadow);
+}
+
+.cg-pill.is-active {
+  background: var(--puma-magenta);
+  color: #ffffff;
+  border-color: #000000;
+}
+
+:root:not([data-theme='light']) .cg-pill.is-active {
+  border-color: var(--nb-ink);
+}
+
+.cg-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.cg-metric {
+  padding: 0.9rem 1.05rem;
+  border: var(--nb-border);
+  border-radius: 6px;
+  background: var(--nb-card-bg);
+  box-shadow: 4px 4px 0 var(--nb-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cg-metric:nth-child(1) { border-top: 5px solid var(--puma-magenta); }
+.cg-metric:nth-child(2) { border-top: 5px solid var(--puma-cyan); }
+.cg-metric:nth-child(3) { border-top: 5px solid var(--puma-green); }
+
+.cg-metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+}
+
+.cg-metric strong {
+  font-family: var(--puma-font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--sl-color-white);
+}
+
+.cg-notice {
+  padding: 0.85rem 1.05rem;
+  border: var(--nb-border);
+  border-radius: 6px;
+  background: var(--sl-color-blue-low);
+  color: var(--sl-color-white);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  box-shadow: 3px 3px 0 var(--nb-shadow);
+}
+
+.cg-copy-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.28rem 0.7rem;
+  border-radius: 4px;
+  border: 1.5px solid #000000;
+  background: var(--puma-cyan);
+  color: #000000;
+  font-family: var(--puma-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cg-copy-btn:hover {
+  background: #68bee6;
+}
+
+.cg-output .puma-console-body {
+  font-size: 0.84rem;
+}
+
+.cg-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.cg-refs-label {
+  font-weight: 700;
+  color: var(--sl-color-gray-2);
+}
+
+.cg-ref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cg-ref-links a {
+  text-decoration: none;
+}
+
+.cg-ref-links code {
+  display: inline-block;
+  padding: 0.18rem 0.48rem;
+  border: 1.5px solid var(--nb-ink);
+  border-radius: 4px;
+  background: var(--nb-card-bg);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cg-ref-links a:hover code {
+  background: var(--puma-cyan);
+  color: #000000;
+  border-color: #000000;
+}
+
+@media (max-width: 900px) {
+  .cg-row-2,
+  .cg-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Logos & Assets gallery */
+.puma-assets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 1.25rem;
+}
+
+.puma-asset-card {
+  border: var(--nb-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--nb-card-bg);
+  box-shadow: 5px 5px 0 var(--nb-shadow);
+}
+
+.puma-asset-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9.5rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-bottom: var(--nb-border);
+}
+
+.puma-asset-preview.dark-preview {
+  background: var(--puma-indigo);
+}
+
+.puma-asset-preview img {
+  max-height: 5.5rem;
+  max-width: 100%;
+  width: auto;
+}
+
+.puma-asset-meta {
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.puma-asset-meta strong {
+  font-family: var(--puma-font-display);
+  font-size: 0.96rem;
+}
+
+.puma-asset-links {
+  display: flex;
+  gap: 0.5rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+}
+
+.puma-asset-links a {
+  padding: 0.15rem 0.45rem;
+  border: 1.5px solid var(--nb-ink);
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.puma-asset-links a:hover {
+  background: var(--puma-cyan);
+  color: #000000;
+}
+
+@media (max-width: 900px) {
+  .puma-hero-poster,
+  .puma-arch-band {
+    grid-template-columns: 1fr;
+  }
+
+  .puma-hero-left,
+  .puma-arch-copy {
+    border-right: 0;
+    border-bottom: var(--nb-border);
+  }
+
+  .puma-plate-grid,
+  .puma-index-grid,
+  .puma-assets-grid,
+  .dsl-dir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puma-btn,
+  .puma-version-pill,
+  .pagination-links a,
+  site-search button[data-open-modal] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
