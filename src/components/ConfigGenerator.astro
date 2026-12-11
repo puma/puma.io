@@ -1,0 +1,372 @@
+---
+// Interactive config/puma.rb sizing & starter configuration generator
+---
+
+<div class="cg-wrap not-content" data-config-generator>
+  <div class="cg-controls">
+    <div class="cg-group">
+      <div class="cg-label">Ruby runtime</div>
+      <div class="cg-pills" role="radiogroup" aria-label="Ruby runtime">
+        <button type="button" class="cg-pill is-active" data-field="runtime" data-value="cruby">CRuby (MRI)</button>
+        <button type="button" class="cg-pill" data-field="runtime" data-value="jruby">JRuby / TruffleRuby</button>
+      </div>
+    </div>
+
+    <div class="cg-group">
+      <div class="cg-label">Framework</div>
+      <div class="cg-pills" role="radiogroup" aria-label="Framework">
+        <button type="button" class="cg-pill is-active" data-field="framework" data-value="rails">Ruby on Rails</button>
+        <button type="button" class="cg-pill" data-field="framework" data-value="rack">Sinatra / Rack</button>
+      </div>
+    </div>
+
+    <div class="cg-row-2">
+      <div class="cg-group">
+        <div class="cg-label">Container / host vCPUs</div>
+        <div class="cg-pills" role="radiogroup" aria-label="vCPUs">
+          <button type="button" class="cg-pill" data-field="vcpu" data-value="1">1</button>
+          <button type="button" class="cg-pill is-active" data-field="vcpu" data-value="2">2</button>
+          <button type="button" class="cg-pill" data-field="vcpu" data-value="4">4</button>
+          <button type="button" class="cg-pill" data-field="vcpu" data-value="8">8</button>
+          <button type="button" class="cg-pill" data-field="vcpu" data-value="16">16</button>
+        </div>
+      </div>
+
+      <div class="cg-group">
+        <div class="cg-label">Available RAM</div>
+        <div class="cg-pills" role="radiogroup" aria-label="Available RAM">
+          <button type="button" class="cg-pill" data-field="ram" data-value="512">512 MB</button>
+          <button type="button" class="cg-pill" data-field="ram" data-value="1024">1 GB</button>
+          <button type="button" class="cg-pill is-active" data-field="ram" data-value="2048">2 GB</button>
+          <button type="button" class="cg-pill" data-field="ram" data-value="4096">4 GB</button>
+          <button type="button" class="cg-pill" data-field="ram" data-value="8192">8 GB</button>
+          <button type="button" class="cg-pill" data-field="ram" data-value="16384">16 GB</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cg-row-2">
+      <div class="cg-group" data-worker-ram-group>
+        <div class="cg-label">Est. memory per worker</div>
+        <div class="cg-pills" role="radiogroup" aria-label="Memory per worker">
+          <button type="button" class="cg-pill" data-field="workerRam" data-value="250">250 MB</button>
+          <button type="button" class="cg-pill is-active" data-field="workerRam" data-value="400">400 MB</button>
+          <button type="button" class="cg-pill" data-field="workerRam" data-value="600">600 MB</button>
+          <button type="button" class="cg-pill" data-field="workerRam" data-value="1024">1 GB</button>
+        </div>
+      </div>
+
+      <div class="cg-group">
+        <div class="cg-label">Workload profile</div>
+        <div class="cg-pills" role="radiogroup" aria-label="Workload profile">
+          <button type="button" class="cg-pill is-active" data-field="workload" data-value="balanced">Balanced</button>
+          <button type="button" class="cg-pill" data-field="workload" data-value="io">I/O-heavy</button>
+          <button type="button" class="cg-pill" data-field="workload" data-value="cpu">CPU-heavy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cg-group">
+      <div class="cg-label">Deployment platform</div>
+      <div class="cg-pills" role="radiogroup" aria-label="Deployment platform">
+        <button type="button" class="cg-pill is-active" data-field="platform" data-value="kubernetes">Kubernetes / Containers</button>
+        <button type="button" class="cg-pill" data-field="platform" data-value="proxy">Behind nginx / ALB</button>
+        <button type="button" class="cg-pill" data-field="platform" data-value="paas">Heroku / PaaS</button>
+        <button type="button" class="cg-pill" data-field="platform" data-value="systemd">systemd / VM</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg-metrics">
+    <div class="cg-metric">
+      <span class="cg-metric-label">Mode</span>
+      <strong data-out="mode">Cluster (2 workers)</strong>
+    </div>
+    <div class="cg-metric">
+      <span class="cg-metric-label">Concurrency</span>
+      <strong data-out="concurrency">6 threads total</strong>
+    </div>
+    <div class="cg-metric">
+      <span class="cg-metric-label">Est. Peak RAM</span>
+      <strong data-out="memory">~1.0 GB / 2.0 GB</strong>
+    </div>
+  </div>
+
+  <div class="cg-notice" data-out="notice" hidden></div>
+
+  <div class="puma-console cg-output">
+    <div class="puma-console-head">
+      <span class="puma-console-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span>config/puma.rb</span>
+      <button type="button" class="cg-copy-btn" data-copy>Copy config</button>
+    </div>
+    <div class="puma-console-body">
+      <pre><code data-out="code"></code></pre>
+    </div>
+  </div>
+
+  <div class="cg-refs">
+    <span class="cg-refs-label">Directives used:</span>
+    <div class="cg-ref-links" data-out="refs"></div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-config-generator]');
+    if (!root) return;
+
+    const state = {
+      runtime: 'cruby',
+      framework: 'rails',
+      vcpu: 2,
+      ram: 2048,
+      workerRam: 400,
+      workload: 'balanced',
+      platform: 'kubernetes',
+    };
+
+    const DIRECTIVE_DOCS = {
+      workers: '/docs/reference/cluster/#workers',
+      threads: '/docs/reference/concurrency/#threads',
+      port: '/docs/reference/binding/#port',
+      environment: '/docs/reference/app/#environment',
+      preload_app: '/docs/reference/cluster/#preload_app',
+      before_worker_boot: '/docs/reference/hooks/#before_worker_boot',
+      worker_timeout: '/docs/reference/cluster/#worker_timeout',
+      worker_shutdown_timeout: '/docs/reference/cluster/#worker_shutdown_timeout',
+      force_shutdown_after: '/docs/reference/app/#force_shutdown_after',
+      drain_on_shutdown: '/docs/reference/app/#drain_on_shutdown',
+      persistent_timeout: '/docs/reference/http/#persistent_timeout',
+      first_data_timeout: '/docs/reference/http/#first_data_timeout',
+      bind_to_activated_sockets: '/docs/reference/binding/#bind_to_activated_sockets',
+      pidfile: '/docs/reference/logging/#pidfile',
+      state_path: '/docs/reference/logging/#state_path',
+      plugin: '/docs/reference/app/#plugin',
+      fork_worker: '/docs/reference/cluster/#fork_worker',
+    };
+
+    function formatMem(mb) {
+      return mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`;
+    }
+
+    function compute() {
+      const isCRuby = state.runtime === 'cruby';
+      const isRails = state.framework === 'rails';
+
+      // Thread count per process
+      let threads;
+      if (isCRuby) {
+        threads = state.workload === 'io' ? 5 : state.workload === 'cpu' ? 2 : 3;
+      } else {
+        const mult = state.workload === 'io' ? 6 : state.workload === 'cpu' ? 2 : 4;
+        threads = Math.min(32, Math.max(4, state.vcpu * mult));
+      }
+
+      // Worker process count
+      let workers = 0;
+      let ramLimited = false;
+      if (isCRuby) {
+        const usableRam = state.ram * 0.8;
+        // Account for master process overhead (~60% of one worker with CoW preloading)
+        const maxByRam = Math.floor((usableRam - state.workerRam * 0.5) / state.workerRam);
+        const target = Math.min(state.vcpu, Math.max(0, maxByRam));
+        if (target >= 2) {
+          workers = target;
+          if (maxByRam < state.vcpu) ramLimited = true;
+        } else {
+          // Single mode avoids paying master process memory overhead for only 1 worker
+          workers = 0;
+          if (state.vcpu > 1) ramLimited = true;
+        }
+      }
+
+      const processes = workers > 0 ? workers : 1;
+      const totalThreads = processes * threads;
+      const estRamMb = workers > 0
+        ? Math.round(state.workerRam * (workers + 0.55))
+        : state.workerRam;
+
+      const used = new Set(['threads', 'port', 'environment']);
+      const lines = [];
+
+      lines.push(`# config/puma.rb — generated for ${isCRuby ? 'CRuby' : 'JRuby/TruffleRuby'} (${state.vcpu} vCPU, ${formatMem(state.ram)} RAM)`);
+      lines.push('');
+
+      // Threads
+      const threadEnv = isRails ? 'RAILS_MAX_THREADS' : 'PUMA_MAX_THREADS';
+      lines.push(`# Fixed thread pool size (${state.workload} workload) for predictable memory and tail latency.`);
+      lines.push(`threads_count = ENV.fetch("${threadEnv}", ${threads}).to_i`);
+      lines.push('threads threads_count, threads_count');
+      lines.push('');
+
+      // Workers
+      if (!isCRuby) {
+        lines.push('# JRuby and TruffleRuby do not support fork(2) cluster mode;');
+        lines.push('# parallelism comes from threads inside a single process.');
+        lines.push('');
+      } else if (workers >= 2) {
+        used.add('workers');
+        used.add('preload_app');
+        lines.push(`# Run ${workers} forked worker processes (fits ${state.vcpu} vCPU and ${formatMem(state.ram)} RAM with ~20% headroom).`);
+        lines.push(`workers ENV.fetch("WEB_CONCURRENCY", ${workers}).to_i`);
+        lines.push('');
+        lines.push('# Load the app once in the master process to share copy-on-write memory.');
+        lines.push('preload_app!');
+        if (!isRails) {
+          used.add('before_worker_boot');
+          lines.push('');
+          lines.push('# Re-establish database/Redis pools after forking each worker.');
+          lines.push('before_worker_boot do');
+          lines.push('  # DB.reconnect');
+          lines.push('end');
+        }
+        lines.push('');
+      } else {
+        lines.push('# Single mode (no master process) — maximizes available RAM when fewer than 2 workers fit.');
+        lines.push('# Set WEB_CONCURRENCY >= 2 once you have more memory and vCPUs.');
+        lines.push('');
+      }
+
+      // Bind / Port
+      if (state.platform === 'systemd') {
+        used.add('bind_to_activated_sockets');
+        used.add('pidfile');
+        used.add('state_path');
+        lines.push('# Prefer systemd socket activation when running under systemd; fall back to TCP.');
+        lines.push('bind_to_activated_sockets "only" if ENV["LISTEN_FDS"]');
+        lines.push('port ENV.fetch("PORT", 3000) unless ENV["LISTEN_FDS"]');
+        lines.push('');
+        lines.push('pidfile ENV.fetch("PIDFILE", "tmp/pids/server.pid")');
+        lines.push('state_path ENV.fetch("STATE_PATH", "tmp/pids/puma.state")');
+      } else {
+        lines.push('port ENV.fetch("PORT", 3000)');
+      }
+
+      const envVar = isRails ? 'RAILS_ENV' : 'RACK_ENV';
+      lines.push(`environment ENV.fetch("${envVar}", "production")`);
+
+      // Platform-specific tuning
+      if (state.platform === 'kubernetes') {
+        used.add('worker_shutdown_timeout');
+        used.add('force_shutdown_after');
+        used.add('drain_on_shutdown');
+        used.add('persistent_timeout');
+        lines.push('');
+        lines.push('# Graceful shutdown aligned with Kubernetes terminationGracePeriodSeconds (>= 45s)');
+        lines.push('# Pair with a pod preStop sleep (5-10s) so kube-proxy removes the endpoint first.');
+        lines.push('drain_on_shutdown');
+        lines.push('force_shutdown_after 25');
+        if (workers >= 2) {
+          lines.push('worker_shutdown_timeout 30');
+        }
+        lines.push('');
+        lines.push('# Keep persistent_timeout above ingress/ALB idle timeout (60s) to avoid 502s.');
+        lines.push('persistent_timeout 65');
+      } else if (state.platform === 'proxy') {
+        used.add('persistent_timeout');
+        used.add('first_data_timeout');
+        lines.push('');
+        lines.push('# Set persistent_timeout slightly above your load balancer / nginx keepalive timeout (usually 60s).');
+        lines.push('persistent_timeout 65');
+        lines.push('first_data_timeout 30');
+      } else if (state.platform === 'paas') {
+        used.add('persistent_timeout');
+        lines.push('');
+        lines.push('# Keep persistent connections slightly above platform router idle timeout.');
+        lines.push('persistent_timeout 65');
+      }
+
+      if (isRails) {
+        used.add('plugin');
+        lines.push('');
+        lines.push('# Allow `rails restart` via tmp/restart.txt');
+        lines.push('plugin :tmp_restart');
+      }
+
+      // Notice message
+      let notice = '';
+      if (!isCRuby) {
+        notice = 'JRuby and TruffleRuby run without a GVL and cannot fork(2), so Puma runs in single mode with a larger thread pool.';
+      } else if (estRamMb > state.ram * 0.95) {
+        notice = `Heads up: estimated RAM (${formatMem(estRamMb)}) is close to your ${formatMem(state.ram)} container limit. Measure real RSS under load or lower worker memory / raise container RAM.`;
+      } else if (ramLimited) {
+        notice = `RAM-constrained: ${formatMem(state.ram)} at ~${formatMem(state.workerRam)}/worker caps workers below your ${state.vcpu} vCPUs. Adding RAM unlocks more cluster workers.`;
+      } else if (state.platform === 'kubernetes') {
+        notice = 'Kubernetes tip: pair these shutdown settings with a pod preStop sleep (5-10s) so traffic stops arriving before Puma begins draining.';
+      }
+
+      return {
+        mode: !isCRuby
+          ? 'Single (no fork)'
+          : workers >= 2
+            ? `Cluster (${workers} workers)`
+            : 'Single (1 process)',
+        concurrency: `${totalThreads} concurrent (${processes} × ${threads})`,
+        memory: `~${formatMem(estRamMb)} / ${formatMem(state.ram)}`,
+        notice,
+        code: lines.join('\n'),
+        used: Array.from(used),
+      };
+    }
+
+    function render() {
+      const workerRamGroup = root.querySelector('[data-worker-ram-group]');
+      if (workerRamGroup) {
+        workerRamGroup.style.opacity = state.runtime === 'cruby' ? '1' : '0.45';
+      }
+
+      const res = compute();
+      root.querySelector('[data-out="mode"]').textContent = res.mode;
+      root.querySelector('[data-out="concurrency"]').textContent = res.concurrency;
+      root.querySelector('[data-out="memory"]').textContent = res.memory;
+      root.querySelector('[data-out="code"]').textContent = res.code;
+
+      const noticeEl = root.querySelector('[data-out="notice"]');
+      if (res.notice) {
+        noticeEl.textContent = res.notice;
+        noticeEl.hidden = false;
+      } else {
+        noticeEl.hidden = true;
+      }
+
+      const refsEl = root.querySelector('[data-out="refs"]');
+      refsEl.innerHTML = res.used
+        .filter((k) => DIRECTIVE_DOCS[k])
+        .map((k) => {
+          const label = k === 'preload_app' ? 'preload_app!' : k;
+          return `<a href="${DIRECTIVE_DOCS[k]}"><code>${label}</code></a>`;
+        })
+        .join('');
+    }
+
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cg-pill');
+      if (btn) {
+        const field = btn.dataset.field;
+        const raw = btn.dataset.value;
+        state[field] = ['vcpu', 'ram', 'workerRam'].includes(field) ? Number(raw) : raw;
+        root.querySelectorAll(`.cg-pill[data-field="${field}"]`).forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        render();
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const code = root.querySelector('[data-out="code"]').textContent;
+        navigator.clipboard?.writeText(code).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy config';
+          }, 1600);
+        });
+      }
+    });
+
+    render();
+  })();
+</script>

@@ -1,0 +1,17 @@
+---
+title: Config Generator
+description: Interactive config/puma.rb sizing calculator for CRuby, JRuby, Rails, Kubernetes, and reverse proxies.
+---
+
+import ConfigGenerator from '../../components/ConfigGenerator.astro';
+
+Pick your runtime, container resources, and deployment target to generate a production-ready `config/puma.rb`. Every option links directly to its entry in the [Configuration Reference](/docs/reference/).
+
+<ConfigGenerator />
+
+## Sizing Rules of Thumb
+
+- **Keep threads fixed (`threads N, N`)**: Setting min and max equal avoids dynamic thread churn and keeps memory usage predictable. For CRuby Rails apps, start at **3 threads** (or **5** for I/O-heavy workloads waiting on external HTTP APIs).
+- **Avoid 1-worker cluster mode**: Running `workers 1` pays the RAM cost of a master process without gaining multi-core parallelism. Use single mode until you can fit at least 2 workers.
+- **Measure real worker RSS under load**: Copy-on-write memory sharing via [`preload_app!`](/docs/reference/cluster/#preload_app) helps, especially alongside [`fork_worker`](/docs/reference/cluster/#fork_worker) or [`mold_worker`](/docs/reference/cluster/#mold_worker), but always benchmark memory on production-like traffic.
+- **Match load-balancer keep-alive timeouts**: Keep [`persistent_timeout`](/docs/reference/http/#persistent_timeout) slightly *higher* than your reverse proxy or ALB idle timeout (typically 60s → set Puma to `65`) to eliminate intermittent 502s.
