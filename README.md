@@ -33,6 +33,16 @@ For fast local iteration on styles or Astro components after the initial sync:
 npm run dev
 ```
 
+## Accessibility checks
+
+CI runs axe’s WCAG AA text contrast rule in Chromium on the built Starlight pages in both dark and light modes. To run it locally after the initial build:
+
+```bash
+npx playwright install --with-deps --only-shell chromium # first run only
+npm run build:only # refresh dist after style changes
+npm run lint:a11y
+```
+
 ## Deployment
 
 `.github/workflows/deploy.yml` deploys to GitHub Pages automatically on:

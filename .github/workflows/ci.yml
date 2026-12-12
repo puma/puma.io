@@ -59,3 +59,8 @@ jobs:
           PUMA_SOURCE_DIR: .tmp/puma
           PUMA_TAG: ${{ steps.resolve.outputs.tag }}
         run: npm run build
+
+      - name: Check text contrast in dark and light modes
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run lint:a11y
